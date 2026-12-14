@@ -1120,17 +1120,14 @@
                         <span>Siap Menerima Service HP & Rakit PC</span>
                     </div>
 
-                    <!-- TOMBOL CETAK CV PDF -->
-                    <button class="print-btn" onclick="downloadCV()">
-                        <i class="fa-solid fa-file-pdf"></i> Unduh / Cetak CV
-                    </button>
-                </div>
+                    <a href="cv.png" download="CV_Ananda_Rizky_Salafi.png" target="_blank" class="print-btn" style="text-decoration: none;">
+                        <i class="fa-solid fa-file-image"></i> Unduh CV
+                    </a>
 
-                <h1>ANANDA RIZKY SALAFI</h1>
-                <div class="typing-container">
-                    <p class="tagline" id="typingText"></p>
-                </div>
-            </header>
+                    <button class="print-btn" id="shareBtn" onclick="sharePortfolio()">
+                        <i class="fa-solid fa-share-nodes"></i> Bagikan
+                    </button>
+                </div></header>
 
             <section>
                 <h2>Tentang Saya</h2>
@@ -1498,6 +1495,23 @@
                 themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i> Mode Terang';
             }
         });
+    
+        async function sharePortfolio() {
+            const shareData = {
+                title: "Ananda Rizky Salafi - Service HP & Rakit PC",
+                text: "Butuh jasa service HP atau rakit custom PC? Cek portofolio dan layanan lengkapnya di sini:",
+                url: "https://anandariz.my.id"
+            };
+            if (navigator.share) {
+                try { await navigator.share(shareData); } catch (err) {}
+            } else {
+                navigator.clipboard.writeText(shareData.url);
+                const btn = document.getElementById("shareBtn");
+                btn.innerHTML = "<i class=\"fa-solid fa-check\"></i> Link Disalin!";
+                setTimeout(() => { btn.innerHTML = "<i class=\"fa-solid fa-share-nodes\"></i> Bagikan"; }, 2000);
+            }
+        }
+
     </script>
 </body>
 </html>
